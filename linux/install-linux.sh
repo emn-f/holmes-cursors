@@ -1,22 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build and install Holmes-Dark and/or Holmes-Light XCursor themes on Linux.
+# Build, install, or uninstall holmes-dark and/or holmes-light XCursor themes on Linux.
 # Dependencies: ImageMagick (magick) and xcursorgen.
 
-VARIANT="${1:-all}" # dark | light | all
+ACTION="${1:-all}" # dark | light | all | uninstall
+SUB_VARIANT="${2:-all}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
-
-for cmd in magick xcursorgen; do
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    echo "Erro: '$cmd' não encontrado. Instale ImageMagick e xcursorgen primeiro." >&2
-    echo "  Fedora: sudo dnf install ImageMagick xcursorgen" >&2
-    echo "  Ubuntu/Debian: sudo apt install imagemagick x11-apps" >&2
-    exit 1
-  fi
-done
 
 declare -A HOTSPOTS=(
   [arrow]="2 2"
@@ -54,11 +46,31 @@ declare -A X11_ALIASES=(
   [alternate]="up_arrow center_ptr"
 )
 
+check_deps() {
+  for cmd in magick xcursorgen; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+      echo "Error: '$cmd' not found. Please install ImageMagick and xcursorgen first." >&2
+      echo "  Fedora:        sudo dnf install ImageMagick xcursorgen" >&2
+      echo "  Ubuntu/Debian: sudo apt install imagemagick x11-apps" >&2
+      exit 1
+    fi
+  done
+}
+
 build_variant() {
   local variant="$1"
   local theme_name="Holmes-${variant^}"
+  local src_dir="$ROOT_DIR/holmes-${variant}-cursors"
   local out_dir="$HOME/.icons/$theme_name"
   local cursors_dir="$out_dir/cursors"
+
+  if [[ ! -d "$src_dir" ]]; then
+    echo "Error: source directory not found: $src_dir" >&2
+    exit 1
+  fi
+
+  echo "[*] Building $theme_name..."
+  rm -rf "$out_dir"
   mkdir -p "$cursors_dir"
 
   cat > "$out_dir/index.theme" <<EOF
@@ -68,7 +80,12 @@ Comment=Spider-Verse + Editorial Brutalist cursor theme (HOLMES_)
 EOF
 
   for name in "${!HOTSPOTS[@]}"; do
-    local svg="$ROOT_DIR/$variant/${name}.svg"
+    local svg="$src_dir/${name}.svg"
+    if [[ ! -f "$svg" ]]; then
+      echo "Warning: missing SVG '$svg', skipping..." >&2
+      continue
+    fi
+
     local hx hy
     read -r hx hy <<< "${HOTSPOTS[$name]}"
     local cfg="$TMP_DIR/${variant}_${name}.cfg"
@@ -92,21 +109,54 @@ EOF
     done
   done
 
-  echo "Instalado: $out_dir"
+  echo "[OK] Installed: $out_dir"
 }
 
-case "$VARIANT" in
+remove_variant() {
+  local variant="$1"
+  local theme_name="Holmes-${variant^}"
+  local out_dir="$HOME/.icons/$theme_name"
+
+  if [[ -d "$out_dir" ]]; then
+    rm -rf "$out_dir"
+    echo "[OK] Removed: $out_dir"
+  else
+    echo "[i] Not installed: $out_dir"
+  fi
+}
+
+case "$ACTION" in
   dark|light)
-    build_variant "$VARIANT"
+    check_deps
+    build_variant "$ACTION"
+    echo ""
+    echo "To apply on GNOME:"
+    echo "  gsettings set org.gnome.desktop.interface cursor-theme 'Holmes-${ACTION^}'"
     ;;
   all)
+    check_deps
     build_variant dark
     build_variant light
+    echo ""
+    echo "To apply on GNOME:"
+    echo "  gsettings set org.gnome.desktop.interface cursor-theme 'holmes-dark'"
+    echo "  gsettings set org.gnome.desktop.interface cursor-theme 'holmes-light'"
+    ;;
+  uninstall)
+    case "$SUB_VARIANT" in
+      dark|light) remove_variant "$SUB_VARIANT" ;;
+      all)
+        remove_variant dark
+        remove_variant light
+        ;;
+      *)
+        echo "Usage: $0 uninstall [dark|light|all]" >&2
+        exit 1
+        ;;
+    esac
     ;;
   *)
-    echo "Uso: $0 [dark|light|all]" >&2
+    echo "Usage: $0 [dark|light|all|uninstall [dark|light|all]]" >&2
     exit 1
     ;;
 esac
-
-echo "Para ativar no GNOME: gsettings set org.gnome.desktop.interface cursor-theme 'Holmes-Dark'"
