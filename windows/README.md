@@ -7,7 +7,7 @@ Spider-Verse + Editorial Brutalist cursor themes (**Dark** and **Light**) pre-bu
 * **holmes-dark**: Spider-Verse dark theme (cyan/red glitch) — located in `dark/`
 * **holmes-light**: Editorial light theme (cobalt/emerald/red) — located in `light/`
 
-## Included Cursors (15 types)
+## Included Cursors (17 types)
 
 | Cursor File | Registry Key | Windows Pointer Role |
 | :--- | :--- | :--- |
@@ -26,6 +26,10 @@ Spider-Verse + Editorial Brutalist cursor themes (**Dark** and **Light**) pre-bu
 | `holmes-move.cur` | `SizeAll` | Move |
 | `holmes-alternate.cur` | `UpArrow` | Alternate Select |
 | `holmes-pointer.cur` | `Hand` | Link Select (pointer) |
+| `holmes-location.cur` | `Pin` | Location Select |
+| `holmes-person.cur` | `Person` | Person Select (Contacts) |
+
+Zoom-in and zoom-out SVGs are also available in the repository's `holmes-dark/` and `holmes-light/` source folders. They are not assigned to standard Windows cursor roles.
 
 ## Requirements
 

@@ -227,7 +227,7 @@ exit /b 0
 set "S_NAME=%~1"
 set "D=C:\Windows\Cursors\%S_NAME%"
 reg delete "HKCU\Control Panel\Cursors\Schemes" /v "%S_NAME%" /f >nul 2>&1
-set "VAL=%D%\holmes-arrow.cur,%D%\holmes-help.cur,%D%\holmes-work.cur,%D%\holmes-busy.cur,%D%\holmes-cross.cur,%D%\holmes-text.cur,%D%\holmes-hand.cur,%D%\holmes-unavail.cur,%D%\holmes-vert.cur,%D%\holmes-horz.cur,%D%\holmes-dgn1.cur,%D%\holmes-dgn2.cur,%D%\holmes-move.cur,%D%\holmes-alternate.cur,%D%\holmes-pointer.cur"
+set "VAL=%D%\holmes-arrow.cur,%D%\holmes-help.cur,%D%\holmes-work.cur,%D%\holmes-busy.cur,%D%\holmes-cross.cur,%D%\holmes-text.cur,%D%\holmes-hand.cur,%D%\holmes-unavail.cur,%D%\holmes-vert.cur,%D%\holmes-horz.cur,%D%\holmes-dgn1.cur,%D%\holmes-dgn2.cur,%D%\holmes-move.cur,%D%\holmes-alternate.cur,%D%\holmes-pointer.cur,%D%\holmes-location.cur,%D%\holmes-person.cur"
 reg add "HKCU\Control Panel\Cursors\Schemes" /v "%S_NAME%" /t REG_SZ /d "%VAL%" /f >nul
 exit /b 0
 
@@ -256,6 +256,8 @@ reg add "HKCU\Control Panel\Cursors" /v "SizeNESW"    /t REG_SZ /d "%D%\holmes-d
 reg add "HKCU\Control Panel\Cursors" /v "SizeAll"     /t REG_SZ /d "%D%\holmes-move.cur" /f >nul
 reg add "HKCU\Control Panel\Cursors" /v "UpArrow"     /t REG_SZ /d "%D%\holmes-alternate.cur" /f >nul
 reg add "HKCU\Control Panel\Cursors" /v "Hand"        /t REG_SZ /d "%D%\holmes-pointer.cur" /f >nul
+reg add "HKCU\Control Panel\Cursors" /v "Pin"         /t REG_SZ /d "%D%\holmes-location.cur" /f >nul
+reg add "HKCU\Control Panel\Cursors" /v "Person"      /t REG_SZ /d "%D%\holmes-person.cur" /f >nul
 
 :: Reload system cursors immediately via Win32 API
 powershell -NoProfile -Command "Add-Type -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool SystemParametersInfo(int uAction, int uParam, IntPtr lpvParam, int fuWinIni);' -Name 'Win32' -Namespace 'CursorRefresh'; [CursorRefresh.Win32]::SystemParametersInfo(0x0057, 0, [IntPtr]::Zero, 0x01 -bor 0x02) | Out-Null"
