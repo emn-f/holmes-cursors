@@ -1,6 +1,6 @@
 # HOLMES_ Cursors
 
-Pack of **15 custom cursors** inspired by the *Spider-Verse + Editorial Brutalist* aesthetic of the [EMANUEL FERREIRA aka HOLMES_](https://emn-f.github.io/holmes/pt-br/) portfolio.
+Pack of **15 core cursor types** plus four additional SVG icons inspired by the *Spider-Verse + Editorial Brutalist* aesthetic of the [EMANUEL FERREIRA aka HOLMES_](https://emn-f.github.io/holmes/pt-br/) portfolio.
 
 Available in two variants:
 - **`holmes-dark`** — cyan (`#00e5ff`) + red (`#ff0033`) glitch
@@ -29,6 +29,17 @@ Available in two variants:
 | `dgn2` | Diagonal Resize (`↗↙`) | ![dark dgn2](./holmes-dark/dgn2.svg) | ![light dgn2](./holmes-light/dgn2.svg) | `(16, 16)` |
 | `move` | Move | ![dark move](./holmes-dark/move.svg) | ![light move](./holmes-light/move.svg) | `(16, 16)` |
 | `alternate` | Alternate Select | ![dark alternate](./holmes-dark/alternate.svg) | ![light alternate](./holmes-light/alternate.svg) | `(16, 4)` |
+
+### Additional SVG icons
+
+These are source SVGs for zoom controls and Windows' newer pointer roles; the zoom icons are not assigned to a standard Windows cursor role.
+
+| Icon | Dark | Light | Windows role |
+| :--- | :---: | :---: | :--- |
+| Zoom In | ![dark zoom in](./holmes-dark/zoom-in.svg) | ![light zoom in](./holmes-light/zoom-in.svg) | — |
+| Zoom Out | ![dark zoom out](./holmes-dark/zoom-out.svg) | ![light zoom out](./holmes-light/zoom-out.svg) | — |
+| Location Select | ![dark location](./holmes-dark/location.svg) | ![light location](./holmes-light/location.svg) | `Pin` |
+| Person Select (Contacts) | ![dark person](./holmes-dark/person.svg) | ![light person](./holmes-light/person.svg) | `Person` |
 
 ---
 
